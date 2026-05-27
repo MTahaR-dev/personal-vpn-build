@@ -46,26 +46,26 @@ A working WireGuard VPN with:
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│              Windows Host (Beast PC)                     │
-│  ┌───────────────────────────────────────────────────┐  │
-│  │           Ubuntu 22.04 LTS VM                      │  │
-│  │                                                    │  │
+┌────────────────────────────────────────────────────────┐
+│              Windows Host (Beast PC)                   │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │           Ubuntu 22.04 LTS VM                    │  │
+│  │                                                  │  │
 │  │   ┌──────────────┐         ┌──────────────┐      │  │
 │  │   │ WireGuard    │         │ WireGuard    │      │  │
 │  │   │ Server (wg0) │◄───────►│ Client       │      │  │
 │  │   │ 10.0.0.1/24  │ Tunnel  │ 10.0.0.2/32  │      │  │
 │  │   │ Port: 51820  │         │              │      │  │
 │  │   └──────┬───────┘         └──────────────┘      │  │
-│  │          │                                        │  │
-│  │          │ IP Forwarding + NAT                    │  │
-│  │          ▼                                        │  │
+│  │          │                                       │  │
+│  │          │ IP Forwarding + NAT                   │  │
+│  │          ▼                                       │  │
 │  │   ┌──────────────┐                               │  │
 │  │   │ enp0s3       │ (External Network Interface)  │  │
 │  │   └──────┬───────┘                               │  │
 │  └──────────┼───────────────────────────────────────┘  │
-│             │                                            │
-└─────────────┼───────────────────────────────────────────┘
+│             │                                          │
+└─────────────┼──────────────────────────────────────────┘
               │
               ▼
        ┌─────────────┐
@@ -134,7 +134,7 @@ ISPs (like PTCL in Pakistan) can block content at multiple network layers:
 
 #### Layer 1: DNS Blocking
 - ISP's DNS server refuses to resolve blocked domain names
-- Example: `pornhub.com` → "No such host"
+- Example: `XYZ.com` → "No such host"
 - **Bypass:** Use external DNS like Google (8.8.8.8) or Cloudflare (1.1.1.1)
 
 #### Layer 2: IP Blocking
