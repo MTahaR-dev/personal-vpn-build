@@ -35,7 +35,7 @@ A working WireGuard VPN with:
 
 ### Environment
 
-- **Host OS:** Windows 11 (Beast PC: Ryzen 5 5600, RTX 3060 Ti, 16GB RAM)
+- **Host OS:** Windows 10 (Taha PC: Ryzen 5 5600, RTX 3060 Ti, 8GB RAM)
 - **Virtualization:** Oracle VirtualBox
 - **Guest OS:** Ubuntu 22.04 LTS Server
 - **VPN Protocol:** WireGuard
