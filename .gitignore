@@ -1,0 +1,29 @@
+# WireGuard sensitive files - NEVER commit these
+*.key
+*_private.key
+*_public.key
+wg0.conf
+client.conf
+*.conf
+!*.conf.example
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Temporary files
+*.tmp
+*.log
