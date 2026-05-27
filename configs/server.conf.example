@@ -1,0 +1,23 @@
+# WireGuard Server Configuration Template
+# Save this file to: /etc/wireguard/wg0.conf
+# Set permissions: sudo chmod 600 /etc/wireguard/wg0.conf
+
+[Interface]
+# Generate your private key with: wg genkey
+PrivateKey = YOUR_SERVER_PRIVATE_KEY_HERE
+
+# Server's virtual IP on the VPN network
+Address = 10.0.0.1/24
+
+# UDP port for WireGuard to listen on
+ListenPort = 51820
+
+# === Peer (Client) Configuration ===
+# Add one [Peer] section per client
+
+[Peer]
+# Client's public key (generated with: wg pubkey < client_private.key)
+PublicKey = CLIENT_PUBLIC_KEY_HERE
+
+# IP address this client is allowed to use
+AllowedIPs = 10.0.0.2/32

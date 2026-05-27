@@ -1,0 +1,30 @@
+# WireGuard Client Configuration Template
+# Save this file to: client.conf (or any location)
+# Set permissions: chmod 600 client.conf
+
+[Interface]
+# Generate your private key with: wg genkey
+PrivateKey = YOUR_CLIENT_PRIVATE_KEY_HERE
+
+# Client's virtual IP on the VPN network
+Address = 10.0.0.2/32
+
+# === Server Configuration ===
+
+[Peer]
+# Server's public key
+PublicKey = SERVER_PUBLIC_KEY_HERE
+
+# Server's endpoint (IP:Port or hostname:Port)
+# For local testing: 127.0.0.1:51820
+# For production: your_server_ip:51820
+Endpoint = SERVER_IP:51820
+
+# IPs to route through the tunnel
+# 10.0.0.1/32 = only the server
+# 10.0.0.0/24 = entire VPN subnet
+# 0.0.0.0/0 = ALL traffic through VPN (full tunnel)
+AllowedIPs = 10.0.0.1/32
+
+# Keep connection alive (useful behind NAT)
+PersistentKeepalive = 25
