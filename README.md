@@ -6,15 +6,15 @@ A self-hosted VPN built from scratch to understand network security, cryptograph
 
 ## Table of Contents
 
-1. #project-overview
-2. #architecture
-3. #what-i-learned
-4. #01-network-fundamentals
-5. #02-cryptography--vpn-theory
-6. #03-linux-setup--commands
-7. #04-wireguard-configuration
-8. #05-ip-forwarding--nat
-9. #06-testing--verification
+1. project-overview
+2. architecture
+3. what-i-learned
+4. network-fundamentals
+5. cryptography--vpn-theory
+6. linux-setup--commands
+7. wireguard-configuration
+8. ip-forwarding--nat
+9. testing--verification
 
 ---
 
