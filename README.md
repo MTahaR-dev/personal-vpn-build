@@ -97,7 +97,7 @@ A working WireGuard VPN with:
 
 ### Cryptography
 - Public-key vs symmetric encryption
-- Elliptic curve cryptography (ChaCha20-Poly1305, AES-256)
+- Symmetric encryption with ChaCha20-Poly1305 (WireGuard's single, fixed cipher)
 - Perfect Forward Secrecy through session key rotation
 - How key exchanges create secure communication channels
 - Why private keys must be protected (chmod 600)
@@ -217,6 +217,12 @@ Handshake:
 - Session keys are derived from public keys + ephemeral data
 - Keys rotate frequently (every few minutes)
 - If today's session key is compromised, yesterday's traffic stays secure
+
+### Encryption Choice
+
+WireGuard uses **ChaCha20-Poly1305** for symmetric encryption — and unlike OpenVPN, this is **not** configurable. WireGuard deliberately ships a single, modern cipher suite to keep its attack surface small and eliminate cipher-negotiation downgrade attacks entirely.
+
+Importantly, WireGuard does **not** support AES at all. On CPUs with AES-NI hardware acceleration (like my Ryzen 5 5600), AES-GCM can be marginally faster — but WireGuard's designers chose ChaCha20-Poly1305 because it delivers consistent, high performance across *all* hardware, including mobile and embedded devices without AES-NI, with no measurable security trade-off. For a VPN meant to run anywhere, that hardware-independent consistency matters more than a CPU-specific speed edge. Understanding *why* a protocol fixes its cipher — rather than leaving it negotiable — is itself a meaningful security lesson.
 
 ---
 
@@ -686,6 +692,21 @@ PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 
 ---
 
+## Production Deployment ✅ COMPLETE
+
+This VPN has been deployed to a real, hardened cloud server — it is no longer just a local showcase. It now runs on a **DigitalOcean droplet in Singapore**, carrying all client traffic through a full encrypted tunnel, with DNS, WebRTC, and IPv6 leaks **verified closed by test**.
+
+The production phase covered:
+- Droplet provisioning (Ubuntu 22.04 LTS, SGP1)
+- Server hardening — key-only SSH, root login disabled, custom SSH port, UFW firewall, non-root sudo user, automatic security updates
+- Production WireGuard configuration (full tunnel, reboot-persistent NAT on `eth0`)
+- Windows client setup with kill-switch and DNS-leak protection
+- Verification: IP change, DNS leak, WebRTC, and IPv6 leak tests — all passing, with proof screenshots
+
+➡️ **Full production write-up: [docs/PRODUCTION_DEPLOYMENT.md](docs/PRODUCTION_DEPLOYMENT.md)**
+
+---
+
 ### Future Improvements
 
 - [ ] Add multiple client support
@@ -701,6 +722,8 @@ PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 ```
 personal-vpn-build/
 ├── README.md                           (This file)
+├── docs/
+│   └── PRODUCTION_DEPLOYMENT.md        (Production deployment on DigitalOcean)
 ├── configs/
 │   ├── server.conf.example             (Sanitized server config template)
 │   └── client.conf.example             (Sanitized client config template)
