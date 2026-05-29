@@ -219,10 +219,6 @@ Handshake:
 - Keys rotate frequently (every few minutes)
 - If today's session key is compromised, yesterday's traffic stays secure
 
-### Encryption Choice
-
-For this build, I chose **AES-256** support because my CPU (Ryzen 5 5600) has **AES-NI hardware acceleration**, making encryption nearly free in terms of CPU cost. WireGuard's default is ChaCha20-Poly1305, which is also excellent and faster on devices without AES-NI.
-
 ---
 
 ## 03 - Linux Setup & Commands
@@ -691,17 +687,6 @@ PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 
 ---
 
-## Next Steps
-
-### Phase 2: Production Deployment
-
-The next phase deploys this same architecture to a real cloud server:
-
-1. **DigitalOcean Ubuntu Droplet** (after GitHub Student Pack credits unlock)
-2. **Same configuration approach** — keys, configs, IP forwarding, NAT
-3. **Windows Client Setup** using the official WireGuard for Windows GUI app
-4. **Real-world testing** — verify IP change, DNS leak tests, speed tests
-
 ### Future Improvements
 
 - [ ] Add multiple client support
@@ -766,4 +751,4 @@ Built as a self-directed learning project during my 4th semester of BSCS at the 
 
 ---
 
-*This documentation is part of a larger journey building deep technical fundamentals before moving into AI/ML engineering and game development.*
+*This documentation is part of a larger journey building deep technical fundamentals before moving into AI/ML engineering and Cyber-Space*
